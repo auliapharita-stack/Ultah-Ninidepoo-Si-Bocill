@@ -1,0 +1,171 @@
+02.03 15.19
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ninidepoo </title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS', system-ui, sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#fff1f7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+.box{
+  background:white;
+  padding:24px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+  width:90%;
+  max-width:360px;
+}
+.hidden{display:none}
+
+/* ===== PUZZLE ===== */
+#puzzle{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:16px;
+}
+.tile{
+  background:#ffe3f0;
+  border-radius:12px;
+  height:80px;
+  font-size:36px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+}
+.tile.open{background:#ffb6d5}
+
+/* ===== LILIN ===== */
+#candles{
+  font-size:48px;
+  margin-top:16px;
+}
+.candle{
+  cursor:pointer;
+  margin:0 6px;
+}
+
+/* ===== UCAPAN ===== */
+#screenMessage p{
+  font-size:14px;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== SCREEN PUZZLE ===== -->
+<div class="box" id="screenPuzzle">
+  <h1>Cocokin dulu </h1>
+  <p>Buka semua emoji yaa~</p>
+
+  <div id="puzzle">
+    <div class="tile" data-emoji="🥳">❓</div>
+    <div class="tile" data-emoji="">❓</div>
+    <div class="tile" data-emoji="">❓</div>
+    <div class="tile" data-emoji="🥳">❓</div>
+    <div class="tile" data-emoji="">❓</div>
+    <div class="tile" data-emoji="">❓</div>
+  </div>
+</div>
+
+<!-- ===== SCREEN LILIN ===== -->
+<div class="box hidden" id="screenCandle">
+  <h1>Tiup Lilinnya </h1>
+  <p>Tap lilinnya sampai mati semua~</p>
+
+  <div id="candles">
+    <span class="candle">️</span>
+    <span class="candle">️</span>
+    <span class="candle">️</span>
+  </div>
+</div>
+
+<!-- ===== SCREEN UCAPAN ===== -->
+<div class="box hidden" id="screenMessage">
+  <h1> Selamat Ulang Tahun </h1>
+  <p>
+    Ninidepoo 🤍<br><br>
+    Semoga hari ini kamu ngerasa disayang,
+    dihargai, dan ditemenin sama hal-hal baik.
+    Jangan pernah ngerasa sendirian yaa…
+    kamu itu berarti banget <br><br>
+    Tetap jadi Ninidepoo yang lucu,
+    manis, dan bikin orang sekitar nyaman 
+  </p>
+  <p><i>— dari sahabatmu </i></p>
+</div>
+
+<script>
+/* ===== PUZZLE ===== */
+let first=null, lock=false, done=0;
+const totalPairs=3;
+
+document.querySelectorAll(".tile").forEach(tile=>{
+  tile.addEventListener("click",()=>{
+    if(lock || tile.classList.contains("open")) return;
+
+    tile.classList.add("open");
+    tile.textContent=tile.dataset.emoji;
+
+    if(!first){
+      first=tile;
+    }else{
+      lock=true;
+      if(first.dataset.emoji===tile.dataset.emoji){
+        done++;
+        first=null;
+        lock=false;
+
+        if(done===totalPairs){
+          setTimeout(()=>{
+            document.getElementById("screenPuzzle").classList.add("hidden");
+            document.getElementById("screenCandle").classList.remove("hidden");
+          },600);
+        }
+      }else{
+        setTimeout(()=>{
+          tile.textContent="❓";
+          first.textContent="❓";
+          tile.classList.remove("open");
+          first.classList.remove("open");
+          first=null;
+          lock=false;
+        },600);
+      }
+    }
+  });
+});
+
+/* ===== LILIN ===== */
+let blown=0;
+document.addEventListener("click",e=>{
+  if(e.target.classList.contains("candle")){
+    e.target.textContent="";
+    e.target.classList.remove("candle");
+    blown++;
+
+    if(blown===3){
+      setTimeout(()=>{
+        document.getElementById("screenCandle").classList.add("hidden");
+        document.getElementById("screenMessage").classList.remove("hidden");
+      },800);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
